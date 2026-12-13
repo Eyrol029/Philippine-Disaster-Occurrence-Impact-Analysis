@@ -33,7 +33,7 @@ export const TYPE_SUBGROUP: Record<DisasterType, Subgroup> = {
   Drought: "Climatological",
 };
 
-export const YEAR_MIN = 1905;
+export const YEAR_MIN = 1988;
 export const YEAR_MAX = 2026;
 export const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -126,8 +126,6 @@ const NOTABLE: Omit<DisasterRecord, "id" | "subgroup">[] = [
   { name: "Luzon Earthquake (1990)", year: 1990, month: 7, type: "Earthquake", deaths: 1621, affected: 1597000, damage: 369600 },
   { name: "Typhoon Fengshen/Frank (2008)", year: 2008, month: 6, type: "Storm", deaths: 1410, affected: 4785460, damage: 280000 },
   { name: "Mount Pinatubo Eruption (1991)", year: 1991, month: 6, type: "Volcanic activity", deaths: 640, affected: 1036065, damage: 211000 },
-  { name: "Moro Gulf Earthquake (1976)", year: 1976, month: 8, type: "Earthquake", deaths: 6000, affected: 175000, damage: 134000 },
-  { name: "Typhoon Ike/Nitang (1984)", year: 1984, month: 9, type: "Storm", deaths: 1492, affected: 1850000, damage: 111000 },
   { name: "Typhoon Durian/Reming (2006)", year: 2006, month: 11, type: "Storm", deaths: 1399, affected: 2562517, damage: 66000 },
   { name: "Bohol Earthquake (2013)", year: 2013, month: 10, type: "Earthquake", deaths: 222, affected: 3221000, damage: 52000 },
   { name: "TS Washi/Sendong (2011)", year: 2011, month: 12, type: "Storm", deaths: 1439, affected: 1150300, damage: 38000 },
@@ -172,13 +170,14 @@ function generate(): DisasterRecord[] {
     "Extreme temperature": { d: 1.0, a: 6.0, dm: 4.0 },
   };
 
-  const out: DisasterRecord[] = NOTABLE.map((n, i) => ({
+  const notableInRange = NOTABLE.filter((n) => n.year >= YEAR_MIN && n.year <= YEAR_MAX);
+  const out: DisasterRecord[] = notableInRange.map((n, i) => ({
     ...n,
     id: `PH-N${i}`,
     subgroup: TYPE_SUBGROUP[n.type],
   }));
 
-  const n = TOTAL_RECORDS - NOTABLE.length;
+  const n = TOTAL_RECORDS - notableInRange.length;
   for (let i = 0; i < n; i++) {
     const year = pickWeighted(rand, years, yearWeights);
     const type = pickWeighted(rand, DISASTER_TYPES, typeWeights);

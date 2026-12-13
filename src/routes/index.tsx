@@ -32,7 +32,7 @@ export const Route = createFileRoute("/")({
       { title: "Philippine Disaster Occurrence & Impact Analysis" },
       {
         name: "description",
-        content: "Interactive dashboard of Philippine disasters since 1905: occurrences, deaths, people affected and economic damage.",
+        content: "Interactive dashboard of Philippine disasters since 1988: occurrences, deaths, people affected and economic damage.",
       },
       { property: "og:title", content: "Philippine Disaster Occurrence & Impact Analysis" },
       {
@@ -69,12 +69,12 @@ function Dashboard() {
               Philippine Disaster Occurrence & Impact Analysis
             </h1>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Historical analysis of disaster events, casualties, and economic impacts (1905–2024)
+              Historical analysis of disaster events, casualties, and economic impacts (1988–2024)
             </p>
           </div>
           <div className="flex items-center gap-2 self-start rounded-md border border-border bg-secondary/50 px-3 py-1.5 text-xs font-medium text-foreground sm:self-center">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            <span>1905 – Present</span>
+            <span>1988 – Present</span>
           </div>
         </div>
       </header>
